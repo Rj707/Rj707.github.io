@@ -1,1 +1,91 @@
-<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=index.html#privacy"><title>Privacy Policy</title></head><body><p>Redirecting to <a href="index.html#privacy">Privacy Policy</a>...</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Focus — Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for Zen Focus (iOS, iPadOS & Android).">
+    <link rel="icon" type="image/png" href="assets/app_icon.png">
+    <style>
+        :root {
+            --bg-oled: #000000;
+            --bg-surface: #0b0c10;
+            --bg-card: #12141a;
+            --border: rgba(255, 255, 255, 0.08);
+            --amber: #f59e0b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-oled);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            padding: 40px 20px 80px;
+        }
+        .container { max-width: 820px; margin: 0 auto; }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+        .nav a { color: var(--amber); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+        }
+        h1 { font-size: 2rem; margin-bottom: 8px; }
+        .badge {
+            display: inline-block; font-size: 0.78rem; color: var(--amber);
+            border: 1px solid rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.1);
+            padding: 3px 10px; border-radius: 999px; margin-bottom: 18px;
+        }
+        h2 { font-size: 1.2rem; color: var(--amber); margin: 26px 0 8px; }
+        p, li { color: var(--muted); margin-bottom: 12px; }
+        ul { padding-left: 20px; }
+        strong { color: var(--text); }
+        code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; color: var(--text); font-size: 0.9em; }
+        a { color: var(--amber); }
+        footer { margin-top: 32px; text-align: center; color: #64748b; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">&larr; Back to Zen Focus</a>
+            <div>
+                <a href="support.html" style="margin-right: 16px;">Support</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="card">
+            <h1>🔒 Privacy Policy</h1>
+            <span class="badge">GDPR • COPPA • CalOPPA</span>
+            <p><strong>Last Updated: December 2026</strong></p>
+            <p>Your privacy is paramount. <strong>Zen Focus</strong> is built around local-first storage principles for user data. Core timer sessions, audio mixes, and focus streaks never require account registration.</p>
+
+            <h2>1. Information Collection &amp; Use</h2>
+            <p>Zen Focus requires no account registration and does NOT collect or store names, emails, or personal profiles. All user-created timers, presets, soundscape mixes, and focus streaks remain on-device. Minimal technical identifiers, app interactions, and crash diagnostics are processed by the third-party SDKs listed in Section 3.</p>
+
+            <h2>2. On-Device Storage &amp; Widgets</h2>
+            <p>All core settings, user progress, customized preferences, and app states are stored strictly within sandboxed storage on your local device. Our widgets (Home &amp; Lock Screen on iOS/iPadOS; Home Screen on Android) read active session status, remaining seconds, and daily stats strictly via local shared storage (iOS App Groups <code>group.com.saadapps.zenfocus</code> and Android Local Preferences). Widget data is never transmitted across the network.</p>
+
+            <h2>3. Third-Party Services, Telemetry &amp; Optional Rewarded Ads</h2>
+            <p>Zen Focus integrates minimal third-party SDKs strictly to support stability and optional monetization:</p>
+            <ul>
+                <li><strong>Google Mobile Ads (AdMob):</strong> Optional rewarded video ads can be viewed voluntarily inside the Zen Pro upgrade dialog to unlock a 24-hour Zen Pro pass. AdMob processes non-identifying technical identifiers (such as Android Advertising ID, Device IDs, IP-derived approximate location, and ad interactions) and iOS SKAdNetwork without App Tracking Transparency (IDFA) tracking, solely for ad delivery, fraud prevention, and frequency capping. User consent in eligible regions (EEA/UK/CH) is handled via Google User Messaging Platform (UMP), and users can adjust consent choices anytime under <em>Settings &rarr; Ad Privacy Choices</em>.</li>
+                <li><strong>Firebase Crashlytics &amp; Analytics:</strong> Pseudonymous technical diagnostics and crash logs used exclusively to monitor app stability and diagnose errors.</li>
+            </ul>
+
+            <h2>4. Children’s Privacy</h2>
+            <p>Zen Focus is directed at a general adult/student productivity audience and does not knowingly collect personally identifiable information from children under 13.</p>
+
+            <h2>5. Data Deletion &amp; User Rights</h2>
+            <p>Because Zen Focus operates without user accounts, account deletion is not applicable. All locally stored session records, streaks, and preferences can be erased immediately at any time via the reset/trash icon (<strong>"Reset Focus History?"</strong>) in the Mindful Progress / Stats screen or by uninstalling the application. For requests regarding diagnostic telemetry or advertising identifiers associated with your device under applicable privacy laws (GDPR/CCPA), contact our privacy officer directly at <a href="mailto:rajasaad707@gmail.com?subject=Zen%20Focus%20Data%20Deletion%20Request">rajasaad707@gmail.com</a>.</p>
+
+            <h2>6. Contact Us</h2>
+            <p>Privacy Officer &amp; Developer Support: <a href="mailto:rajasaad707@gmail.com?subject=Zen%20Focus%20Privacy%20Inquiry">rajasaad707@gmail.com</a> &bull; <a href="https://rj707.github.io/zen-focus/#support">https://rj707.github.io/zen-focus/#support</a></p>
+        </div>
+        <footer>&copy; 2026 Zen Focus. All rights reserved.</footer>
+    </div>
+</body>
+</html>
