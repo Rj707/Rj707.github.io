@@ -1,1 +1,87 @@
-<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=index.html#privacy"><title>Privacy Policy</title></head><body><p>Redirecting to <a href="index.html#privacy">Privacy Policy</a>...</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Routes — Privacy Policy</title>
+    <meta name="description" content="Official Privacy Policy for Slide Routes: Brain Puzzle for iOS and Android.">
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="app-icon">
+            <img src="app-icon.png" alt="Slide Routes Icon">
+        </div>
+        <h1>Slide Routes</h1>
+        <p class="subtitle">Official Support, Privacy Policy & Terms of Service</p>
+        <div class="nav-links">
+            <a href="index.html" class="nav-pill">Overview</a>
+            <a href="support.html" class="nav-pill">Support & Help</a>
+            <a href="privacy.html" class="nav-pill active">Privacy Policy</a>
+            <a href="terms.html" class="nav-pill">Terms of Service</a>
+        </div>
+    </header>
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section id="privacy" class="card">
+        <h2>🔒 Privacy Policy <span class="badge">GDPR &amp; CCPA Compliant</span></h2>
+        <p><strong>Last Updated: December 5, 2026</strong></p>
+        <p>Your privacy is paramount. This Privacy Policy discloses how <strong>Slide Routes: Block Puzzle</strong> ("we", "our", or "the App") collects, handles, and protects your information.</p>
+
+        <h3>1. Zero User Account Collection</h3>
+        <p>We believe in frictionless, private puzzle entertainment. We do <strong>NOT</strong> require user accounts, logins, passwords, names, email addresses, phone numbers, contacts, or precise physical location. You can launch and master all 60 stages of Slide Routes anonymously without creating a profile or providing any personal identity documents.</p>
+
+        <h3>2. On-Device Game Data &amp; Offline Gameplay</h3>
+        <p>All game progress—including your completed stages (1 to 60), fewest moves records, 3-star efficiency ratings, solve times, daily streak history, active board save states, and audio settings—is stored <strong>strictly on your local device</strong> via sandboxed local storage (iOS UserDefaults / Android SharedPreferences):</p>
+        <ul>
+            <li>Your puzzle state and solutions are calculated entirely on your device using an offline Breadth-First Search (BFS) solver.</li>
+            <li>No user accounts or cloud save servers store your personal board history.</li>
+            <li>All 60 levels and on-device BFS hints operate offline in Airplane Mode. When your device is online, limited automated app-health diagnostics and advertising/billing SDK requests operate as described below.</li>
+        </ul>
+
+        <h3>3. In-App Purchases (Apple StoreKit &amp; Google Play Billing)</h3>
+        <p>Where enabled on a distribution platform, in-app purchases (such as "Remove Ads (Pro)") are processed exclusively by Apple via <strong>StoreKit</strong> or Google via <strong>Google Play Billing</strong>. We never have access to, nor do we collect or store, your payment credentials, credit card details, billing address, or store account passwords. All billing transactions are governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+        <h3>4. Advertising, Crash Diagnostics &amp; Analytics (Google AdMob &amp; Firebase)</h3>
+        <p>To support ongoing development and app stability, Slide Routes integrates <strong>Google Mobile Ads (AdMob)</strong>, <strong>Firebase Crashlytics</strong>, and <strong>Firebase Analytics</strong>:</p>
+        <ul>
+            <li><strong>Consent Management (UMP):</strong> In jurisdictions requiring user consent (such as the EEA, UK, and Switzerland under GDPR), we request consent via Google's certified User Messaging Platform (UMP) SDK before requesting ads. You can review, modify, or withdraw your privacy consent preferences at any time inside the app via <strong>Settings &rarr; Privacy Options</strong>.</li>
+            <li><strong>Platform Identifier Behavior:</strong> On iOS, Slide Routes does <strong>not</strong> prompt for App Tracking Transparency (ATT) or perform cross-app tracking (<code>NSPrivacyTracking = false</code>). On Android, the Google Mobile Ads SDK uses the standard Google Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) and Firebase generates an app-instance installation ID strictly in accordance with platform consent settings for ad delivery, frequency capping, fraud prevention, and diagnostics.</li>
+            <li><strong>Crashlytics &amp; Basic App Events:</strong> When online, Firebase Crashlytics collects crash stack traces and device diagnostic state to diagnose stability issues, and Firebase Analytics logs basic pseudonymized gameplay events (app launch, level start/completion metrics, and Pro upgrade completion).</li>
+            <li><strong>Ad Format Pacing &amp; Controls:</strong> Free players see a passive bottom adaptive banner during gameplay, optional opt-in rewarded video hints, and occasional between-level interstitials (never shown during the first 5 completed levels or first 5 minutes of a session, and spaced by at least 180 seconds and 3 wins, plus 60 seconds after any rewarded ad).</li>
+            <li><strong>Ad Removal (Pro):</strong> When you purchase or restore "Remove Ads (Pro)", all banner and forced interstitial ads stop immediately and video hint prompts are disabled, unlocking instant ad-free hints.</li>
+            <li>For more information on Google's advertising and Firebase practices, please review <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Privacy &amp; Terms for Advertising</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>.</li>
+        </ul>
+
+        <h3>5. Audience &amp; Child Privacy</h3>
+        <p>Slide Routes is intended for a general audience aged <strong>13 and older</strong> (not directed to children under 13). Ad requests configure Google AdMob with <code>MaxAdContentRating.g</code> solely as an ad-safety filter for clean, family-friendly ad creatives. We do not knowingly collect personally identifiable information from children under 13. If you believe personal information has inadvertently been provided, please contact us immediately.</p>
+
+        <h3>6. User Data Deletion Instructions</h3>
+        <p>Because Slide Routes does not maintain remote user accounts or store personal records in cloud databases, managing or wiping your data is entirely under your control:</p>
+        <ul>
+            <li><strong>Instant In-App Reset:</strong> Open the game &rarr; tap the <strong>Settings (⚙️)</strong> icon &rarr; tap <strong>"Reset Progress"</strong>. This immediately purges all saved stages, stars, move counts, and local cache.</li>
+            <li><strong>Device Uninstallation:</strong> Deleting the app from your iOS or Android device permanently removes all sandboxed data from your filesystem.</li>
+        </ul>
+
+        <h3>7. Changes to This Privacy Policy</h3>
+        <p>We may periodically update this Privacy Policy to reflect app updates or regulatory standards. Any modifications will be posted to this page with a revised "Last Updated" date.</p>
+        
+        <div class="contact-box">
+            <p><strong>Questions or privacy concerns?</strong></p>
+            <p>📧 <strong>Email:</strong> <a href="mailto:rajasaad707@gmail.com?subject=Slide%20Routes%20Privacy%20Inquiry">rajasaad707@gmail.com</a></p>
+            <p><strong>Developer:</strong> Saad Apps / Rj707</p>
+            <a class="btn" href="mailto:rajasaad707@gmail.com?subject=Slide%20Routes%20Privacy%20Inquiry">Contact Privacy Officer</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Slide Routes. Developed by Saad Apps. All rights reserved.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">Compatible with iOS 15.0+ &amp; Android 7.0+ • Apple App Store &amp; Google Play Store Compliant</p>
+    </footer>
+</div>
+
+</body>
+</html>
