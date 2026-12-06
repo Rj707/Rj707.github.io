@@ -428,15 +428,27 @@
             border-radius: 999px;
         }
 
+        .screenshots-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 680px;
+            margin: -28px auto 24px;
+            line-height: 1.5;
+        }
+
         .screenshot-item {
             flex: 0 0 auto;
-            width: 250px;
+            width: 248px;
             scroll-snap-align: center;
             border-radius: 24px;
             overflow: hidden;
+            background: var(--surface);
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
             border: 1px solid var(--border);
             transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
         .screenshot-item:hover {
@@ -448,6 +460,56 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+
+        .screenshot-meta {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .screenshot-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .upcoming-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 193, 7, 0.16);
+            color: #ffd166;
+            border: 1px solid rgba(255, 193, 7, 0.38);
+        }
+
+        .upcoming-badge.is-separate {
+            background: rgba(46, 196, 241, 0.14);
+            color: #7ee8ff;
+            border-color: rgba(46, 196, 241, 0.36);
+        }
+
+        @media (min-width: 960px) {
+            .screenshots-scroll {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 24px;
+                overflow-x: visible;
+                padding: 16px 0 24px;
+            }
+            .screenshot-item {
+                width: 100%;
+                max-width: 310px;
+                justify-self: center;
+            }
         }
 
         /* Info & Policy Cards */
@@ -853,7 +915,7 @@
                 justify-content: center;
             }
             .screenshot-item {
-                width: 210px;
+                width: 224px;
             }
             .info-card {
                 padding: 24px 20px;
@@ -976,24 +1038,52 @@
         <!-- App Screenshots Showcase -->
         <section class="screenshots-section" id="screenshots">
             <h2 class="section-title">Clean, Intuitive Gameplay</h2>
-            <p class="section-desc">Swipe through real in-game captures showcasing riddle boards, tiers, and theme customizations.</p>
+            <p class="section-desc">Explore real in-game captures across Classic Puzzles, separate Junior Picture Play &amp; Word Builder modes, ranks, themes, and offline play.</p>
+            <p class="screenshots-note">Screenshots marked <strong>Upcoming Release Preview</strong> showcase the updated <em>Reveal a Letter</em>, <em>Remove 3 Wrong Letters</em>, and hint-help UI coming in the next update until that release is live.</p>
 
             <div class="screenshots-scroll">
-                <div class="screenshot-item">
-                    <img src="screenshots/screenshot_1_hero.png" alt="Emoji Riddle Game Board" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/screenshot_2_tiers.png" alt="4 Difficulty Tiers" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/screenshot_3_themes.png" alt="Vibrant Board Themes" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/screenshot_4_vip.png" alt="Lifetime VIP Pass" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/screenshot_5_guide.png" alt="How to Play & Tips" loading="lazy">
-                </div>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/01_solve_clues.png" alt="Solve the Emoji Clues — Classic puzzle board featuring Reveal a Letter, Remove 3 Wrong Letters, and hint help button" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">Solve the Emoji Clues</span>
+                        <span class="upcoming-badge">Upcoming Release Preview</span>
+                    </figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/02_picture_play.png" alt="Match the Picture — Junior Mode Picture Play visual picture-choice puzzle on a dedicated card" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">Match the Picture · Picture Play</span>
+                        <span class="upcoming-badge is-separate">Separate Junior Mode</span>
+                    </figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/03_word_builder.png" alt="Build the Word — Junior Mode Word Builder compound word puzzle with full letter tiles and centered hint controls" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">Build the Word · Word Builder</span>
+                        <span class="upcoming-badge">Upcoming Release Preview</span>
+                    </figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/04_levels_ranks.png" alt="100 Levels to Master — Detective difficulty tier gameplay across 4 progressive ranks" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">100 Levels to Master</span>
+                        <span class="upcoming-badge">Upcoming Release Preview</span>
+                    </figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/05_themes_hints.png" alt="Smart Hints and Clean Look — Minimal Light theme with Reveal a Letter, Remove 3 Wrong Letters, and hint info button" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">Smart Hints &amp; Clean Look</span>
+                        <span class="upcoming-badge">Upcoming Release Preview</span>
+                    </figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/concept_a/06_core_offline.png" alt="Core Puzzles Work Offline — Cyber Neon theme offline puzzle gameplay" loading="lazy">
+                    <figcaption class="screenshot-meta">
+                        <span class="screenshot-title">Core Puzzles Work Offline</span>
+                        <span class="upcoming-badge">Upcoming Release Preview</span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
