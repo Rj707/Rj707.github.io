@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Slide Routes — Block Escape Puzzle</title>
-    <meta name="description" content="Elegant, minimalist sliding block puzzle with 60+ handcrafted logic levels, dual-target mazes, tactile wooden haptics, and intelligent hint assistance. Pure offline brain-teasing relaxation with zero time pressure.">
+    <meta name="description" content="Slide Routes: Block Puzzle — 60 handcrafted logic stages (12 switch-and-gate puzzles and 30 dual-target mazes), real-time BFS solver hints, unlimited undos, and 100% offline play. Live on Google Play for Android; iOS in review.">
     <link rel="icon" type="image/png" href="assets/icon.png">
     
     <style>
@@ -134,9 +134,37 @@
             cursor: pointer;
         }
 
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px var(--primary-glow) !important;
+        @media (max-width: 768px) {
+            .nav-content {
+                height: auto;
+                padding: 12px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 14px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 14px;
+                width: 100%;
+            }
+
+            .nav-links a {
+                font-size: 0.86rem;
+            }
+
+            .nav-cta {
+                padding: 7px 14px;
+            }
+
+            .hero {
+                padding: 46px 0 42px;
+            }
+
+            .hero h1 {
+                font-size: 2.35rem;
+            }
         }
 
         /* Hero Section */
@@ -255,6 +283,18 @@
             font-size: 1.15rem;
             font-weight: 700;
             letter-spacing: -0.01em;
+        }
+
+        .status-badge-pending {
+            background: rgba(217, 119, 6, 0.92);
+        }
+
+        .store-btn-live {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .store-btn-pending {
+            opacity: 0.92;
         }
 
         .status-badge {
@@ -403,6 +443,22 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+
+        .screenshot-caption {
+            padding: 10px 12px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-sec);
+            text-align: center;
+        }
+
+        .gallery-provenance {
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 8px;
         }
 
         /* Support & Contact Section */
@@ -788,7 +844,7 @@
                 <li><a href="#support">Support</a></li>
                 <li><a href="#privacy">Privacy</a></li>
                 <li><a href="#terms">Terms</a></li>
-                <li><a href="#early-access" class="nav-cta" onclick="openEarlyAccessModal(event)">Get Early Access</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.saadapps.slide_routes" class="nav-cta" target="_blank" rel="noopener noreferrer">Get on Google Play</a></li>
             </ul>
         </div>
     </nav>
@@ -798,32 +854,20 @@
         <!-- Hero Section -->
         <section class="hero" id="download">
             <div class="badge-pill">
-                <span>✨ Available for iOS &amp; Android • Offline BFS Puzzle Engine</span>
+                <span>✨ Now Live on Google Play (Android) • iOS App Store In Review</span>
             </div>
 
             <img src="assets/icon.png" alt="Slide Routes App Icon" class="hero-icon">
 
             <span class="hero-tagline">Slide • Unblock • Escape</span>
             <h1>Slide Routes</h1>
-            <p class="hero-desc">Elegant, minimalist sliding block puzzle with 60+ handcrafted logic levels, dual-target mazes, tactile wooden haptics, and intelligent hint assistance. Pure offline brain-teasing relaxation with zero time pressure.</p>
+            <p class="hero-desc">60 handcrafted logic mazes on Android — including 12 switch-and-gate puzzles and 30 dual-target stages — paired with an on-device BFS hint solver, unlimited undos, and 100% offline focus with zero countdown timers.</p>
 
-            <!-- Store Badges (Approach B: Launching Soon) -->
+            <!-- Store Badges -->
             <div class="store-buttons">
-                <!-- Apple App Store (Coming Soon) -->
-                <a href="#early-access" class="store-btn" id="btn-ios" onclick="openEarlyAccessModal(event)">
-                    <span class="status-badge">Launching Soon</span>
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.02.63-2.67 1.38-.56.65-.96 1.71-.83 2.74 1.03.08 2.05-.53 2.58-1.25z"/>
-                    </svg>
-                    <div class="store-btn-text">
-                        <span class="store-btn-small">COMING SOON TO</span>
-                        <span class="store-btn-large">App Store</span>
-                    </div>
-                </a>
-
-                <!-- Google Play Store (Coming Soon) -->
-                <a href="#early-access" class="store-btn" id="btn-android" onclick="openEarlyAccessModal(event)">
-                    <span class="status-badge">Launching Soon</span>
+                <!-- Google Play Store (Live) -->
+                <a href="https://play.google.com/store/apps/details?id=com.saadapps.slide_routes" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-live" id="btn-android">
+                    <span class="status-badge">Available Now</span>
                     <svg viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M3.6 2.5l9.2 9.2-9.2 9.2c-.3-.4-.5-.9-.5-1.5V4c0-.6.2-1.1.5-1.5z"/>
                         <path fill="#FBBC04" d="M16.6 9.3l-3.8 3.8 3.8 3.8 4.3-2.5c1.2-.7 1.2-1.9 0-2.6l-4.3-2.5z"/>
@@ -831,14 +875,26 @@
                         <path fill="#EA4335" d="M3.6 2.5c.5-1.1 1.4-1.3 2.2-.8L16.6 8 12.8 11.7 3.6 2.5z"/>
                     </svg>
                     <div class="store-btn-text">
-                        <span class="store-btn-small">COMING SOON TO</span>
+                        <span class="store-btn-small">GET IT ON</span>
                         <span class="store-btn-large">Google Play</span>
+                    </div>
+                </a>
+
+                <!-- Apple App Store (In Review) -->
+                <a href="#ios-status" class="store-btn store-btn-pending" id="btn-ios" onclick="openEarlyAccessModal(event)">
+                    <span class="status-badge status-badge-pending">In Review</span>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.02.63-2.67 1.38-.56.65-.96 1.71-.83 2.74 1.03.08 2.05-.53 2.58-1.25z"/>
+                    </svg>
+                    <div class="store-btn-text">
+                        <span class="store-btn-small">APP STORE (iOS)</span>
+                        <span class="store-btn-large">Coming Soon</span>
                     </div>
                 </a>
             </div>
 
             <p class="hero-subnote">
-                Want early beta access? <a href="#early-access" onclick="openEarlyAccessModal(event)">Request an invitation &rarr;</a>
+                Android v1.0.0 (Build 12) is live on Google Play • <a href="#ios-status" onclick="openEarlyAccessModal(event)">iOS v1.0.0 is awaiting App Store review &rarr;</a>
             </p>
         </section>
 
@@ -851,13 +907,13 @@
                 
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🧩</div>
-                    <h3 class="feature-title">60+ Handcrafted Mazes</h3>
-                    <p class="feature-text">Carefully balanced stages progressing smoothly from accessible warmups to mind-bending grandmaster puzzles.</p>
+                    <h3 class="feature-title">60 Handcrafted Mazes</h3>
+                    <p class="feature-text">Mathematically verified 6&times;6 stages progressing cleanly from Beginner tutorials to mind-bending Grandmaster routes.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🎯</div>
-                    <h3 class="feature-title">Dual-Target Escape Goals</h3>
-                    <p class="feature-text">Route multiple colored blocks into synchronized exit portals requiring clever foresight and spatial maneuvers.</p>
+                    <h3 class="feature-title">12 Switch &amp; 30 Dual-Target Stages</h3>
+                    <p class="feature-text">Control interactive floor switch-and-gate stages (12 levels) and route dual Star ★ &amp; Diamond ♦ targets to matching exits (30 levels).</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">💡</div>
@@ -886,26 +942,31 @@
         <!-- Screenshots Showcase -->
         <section class="screenshots-section" id="screenshots">
             <h2 class="section-title">Visual Showcase</h2>
-            <p class="section-desc">Swipe through high-resolution captures of Slide Routes in action.</p>
+            <p class="section-desc">Swipe through approved Android screenshots (Google Play Build 12) showcasing switch gates, 3-star efficiency clears, dual-target stages, BFS solver hints, and all 60 stages.</p>
 
             <div class="screenshots-scroll">
-                
-                <div class="screenshot-item">
-                    <img src="screenshots/01_01_escape_the_grid.png" alt="Escape the Grid" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/02_02_60_levels_catalog.png" alt="60+ Levels Catalog" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/03_03_dual_target_mazes.png" alt="Dual Target Mazes" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/04_04_smart_hint_engine.png" alt="Smart Hint Engine" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/05_05_offline_zen_logic.png" alt="Offline Zen Logic" loading="lazy">
-                </div>
+                <figure class="screenshot-item">
+                    <img src="screenshots/01_slide_blocks_open_gates.webp" width="1080" height="2400" alt="Slide Routes Android screenshot showing interactive floor switch and locked exit gate with headline Slide Blocks Open Gates" loading="eager">
+                    <figcaption class="screenshot-caption">Slide Blocks. Open Gates.</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/02_plan_your_next_move.webp" width="1080" height="2400" alt="Slide Routes Android screenshot showing Route Cleared star rating, solve timer, and optimal moves counter" loading="eager">
+                    <figcaption class="screenshot-caption">Plan Your Next Move.</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/03_two_targets_one_puzzle.webp" width="1080" height="2400" alt="Slide Routes Android screenshot showing dual-target Star and Diamond blocks with matching exits" loading="lazy">
+                    <figcaption class="screenshot-caption">Two Targets. One Puzzle.</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/04_need_a_hint.webp" width="1080" height="2400" alt="Slide Routes Android screenshot showing real-time BFS solver hint highlighting the next block slide" loading="lazy">
+                    <figcaption class="screenshot-caption">Need a Hint? See the Move.</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                    <img src="screenshots/05_60_puzzles_to_master.webp" width="1080" height="2400" alt="Slide Routes Android screenshot showing the 60-level puzzle catalog, star progress, and daily streak tracker" loading="lazy">
+                    <figcaption class="screenshot-caption">60 Puzzles to Master.</figcaption>
+                </figure>
             </div>
+            <p class="gallery-provenance">Captures from Google Play Android release v1.0.0 (Build 12). In-app UI supports English, German, Spanish, French, Japanese, and Portuguese.</p>
         </section>
 
         <!-- Support Section -->
@@ -932,11 +993,11 @@
                     </div>
                     <div class="faq-item">
                         <div class="faq-question">❓ Can I play without an internet connection?</div>
-                        <div class="faq-answer">Yes. All 60+ levels and hint systems work 100% offline with zero data consumption.</div>
+                        <div class="faq-answer">Yes. All 60 handcrafted levels and the on-device BFS hint solver work 100% offline with zero data consumption.</div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question">❓ How do I restore purchases?</div>
-                        <div class="faq-answer">A single tap on 'Restore Purchases' in Settings automatically restores your Remove Ads (Pro) unlock ($1.99 USD) on any iOS or Android device signed in with the same Store account.</div>
+                        <div class="faq-answer">Tap 'Restore Purchases' in Settings to reinstate your Remove Ads (Pro) unlock ($1.99 USD) using your Google Play account (Android) or Apple ID (once iOS launches).</div>
                     </div>
                 </div>
             </div>
@@ -992,7 +1053,7 @@
     <footer>
         <div class="container">
             <ul class="footer-links">
-                <li><a href="#download">Early Access</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.saadapps.slide_routes" target="_blank" rel="noopener noreferrer">Google Play</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#screenshots">Screenshots</a></li>
                 <li><a href="support.html">Support</a></li>
@@ -1001,38 +1062,38 @@
                 <li><a href="app-ads.txt" target="_blank">app-ads.txt</a></li>
             </ul>
             <p>&copy; 2026 Slide Routes. All rights reserved.</p>
-            <p style="margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">Developed by Saad Apps • Privacy-First Architecture</p>
+            <p style="margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">Live on Google Play (Android) • iOS App Store In Review • Privacy-First Architecture</p>
         </div>
     </footer>
 
-    <!-- Interactive Early Access Modal (Approach B) -->
+    <!-- Interactive iOS App Store Status Modal -->
     <div id="earlyAccessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-card">
             <button class="modal-close" onclick="closeEarlyAccessModal()" aria-label="Close modal">&times;</button>
             <div class="modal-header">
                 <div class="modal-badge">
-                    <span>🚀 Pre-Launch Early Access</span>
+                    <span>🍎 iOS App Store Status</span>
                 </div>
-                <h3 id="modalTitle" class="modal-title">Get Early Access to Slide Routes</h3>
-                <p class="modal-subtitle">Slide Routes is currently in active development for Apple iOS and Android. Request a closed beta invitation or get notified the exact hour we launch on the App Store and Google Play.</p>
+                <h3 id="modalTitle" class="modal-title">iOS Release Is Awaiting Review</h3>
+                <p class="modal-subtitle">Slide Routes v1.0.0 is already live on Google Play for Android! Our Apple iOS submission (v1.0.0, Build 7) is currently waiting for App Store review.</p>
             </div>
 
             <div class="modal-steps">
                 <div class="step-card">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <h4>Request Closed Beta Invitation</h4>
-                        <p>Join our private Apple TestFlight or Google Play closed testing track to try Slide Routes before the general public.</p>
-                        <a href="mailto:rajasaad707@gmail.com?subject=Early%20Access%20Request%20-%20Slide Routes&body=Hi%20Saad,%0D%0A%0D%0AI%20would%20like%20to%20request%20early%20beta%20access%20to%20Slide Routes.%0D%0A%0D%0APlatform:%20(iOS%20/%20Android)%0D%0AEmail:%20" class="btn-step" target="_blank">✉️ Request Beta Invite</a>
+                        <h4>Play Now on Google Play (Android)</h4>
+                        <p>Download Slide Routes v1.0.0 immediately on Android devices via the official Google Play Store listing.</p>
+                        <a href="https://play.google.com/store/apps/details?id=com.saadapps.slide_routes" class="btn-step" target="_blank" rel="noopener noreferrer">Open Google Play Store</a>
                     </div>
                 </div>
 
                 <div class="step-card">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <h4>Direct Developer Inquiries</h4>
-                        <p>Have custom questions or partnership inquiries? Feel free to copy our direct developer email.</p>
-                        <button type="button" class="btn-step btn-step-sec" onclick="copySupportEmail('rajasaad707@gmail.com')">📋 Copy Support Email</button>
+                        <h4>Ask About iOS Launch</h4>
+                        <p>Want an update when iOS clears App Store review? Contact Saad Apps support anytime.</p>
+                        <a href="mailto:rajasaad707@gmail.com?subject=iOS%20Launch%20Inquiry%20-%20Slide%20Routes" class="btn-step btn-step-sec">✉️ Email Developer Support</a>
                     </div>
                 </div>
             </div>
