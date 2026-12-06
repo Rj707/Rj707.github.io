@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zen Focus — Calm Pomodoro & Tactile Ambient Timer</title>
-    <meta name="description" content="An intentional, distraction-free productivity chronometer crafted for ADHD focus, study marathons, deep programming sessions, and mindful deep work. Features an analog rotary tactile dial paired with a 6-channel offline ambient soundscape generator.">
+    <title>Zen Focus — Tactile Pomodoro Timer &amp; Ambient Soundscapes</title>
+    <meta name="description" content="An intentional, distraction-free Pomodoro focus timer crafted for deep work, studying, coding sprints, and mindful routines. Features a tactile rotary dial, 3 free + 3 Pro ambient soundscapes, singing bowl chimes, free stats, and native Home Screen widgets.">
     <link rel="icon" type="image/png" href="assets/icon.png">
     
     <style>
@@ -898,6 +898,101 @@
         .btn-step-sec:hover {
             background: rgba(255, 255, 255, 0.14);
         }
+
+        .platform-tabs {
+            display: inline-flex;
+            gap: 8px;
+            padding: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin: 18px 0 22px;
+        }
+
+        .platform-tab {
+            background: transparent;
+            color: var(--text-sec);
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .platform-tab:hover {
+            color: var(--text);
+        }
+
+        .platform-tab.is-active {
+            background: rgba(245, 158, 11, 0.16);
+            color: #F59E0B;
+            box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+        }
+
+        .showcase-panel {
+            display: none;
+        }
+
+        .showcase-panel.is-active {
+            display: block;
+        }
+
+        .feature-banner-wrap {
+            margin: 4px 0 22px;
+            max-width: 720px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+            background: #0d1017;
+        }
+
+        .feature-banner-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 1024 / 500;
+        }
+
+        .screenshot-item picture {
+            display: block;
+            width: 100%;
+        }
+
+        .screenshot-caption {
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            color: var(--text-sec);
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .modal-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .inline-note {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-sec);
+        }
+
+        .inline-note a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .inline-note a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -934,7 +1029,7 @@
 
             <span class="hero-tagline">Focus • Meditate • Flow</span>
             <h1>Zen Focus</h1>
-            <p class="hero-desc">An intentional, distraction-free productivity chronometer crafted for ADHD focus, study marathons, deep programming sessions, and mindful deep work. Features an analog rotary tactile dial paired with a 6-channel offline ambient soundscape generator.</p>
+            <p class="hero-desc">An intentional, distraction-free focus chronometer crafted for deep work, study sessions, coding sprints, and mindful routines. Features a tactile rotary dial, 3 free + 3 Pro ambient soundscapes, singing bowl completion chimes, and native Home Screen widgets.</p>
 
             <!-- Store Badges -->
             <div class="store-buttons">
@@ -950,9 +1045,9 @@
                     </div>
                 </a>
 
-                <!-- Google Play Store (Coming Soon) -->
+                <!-- Google Play Store (Closed Testing) -->
                 <a href="#early-access" class="store-btn" id="btn-android" onclick="openEarlyAccessModal(event)">
-                    <span class="status-badge">Launching Soon</span>
+                    <span class="status-badge">Closed Testing</span>
                     <svg viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M3.6 2.5l9.2 9.2-9.2 9.2c-.3-.4-.5-.9-.5-1.5V4c0-.6.2-1.1.5-1.5z"/>
                         <path fill="#FBBC04" d="M16.6 9.3l-3.8 3.8 3.8 3.8 4.3-2.5c1.2-.7 1.2-1.9 0-2.6l-4.3-2.5z"/>
@@ -960,14 +1055,14 @@
                         <path fill="#EA4335" d="M3.6 2.5c.5-1.1 1.4-1.3 2.2-.8L16.6 8 12.8 11.7 3.6 2.5z"/>
                     </svg>
                     <div class="store-btn-text">
-                        <span class="store-btn-small">COMING SOON TO</span>
+                        <span class="store-btn-small">CLOSED BETA ON</span>
                         <span class="store-btn-large">Google Play</span>
                     </div>
                 </a>
             </div>
 
             <p class="hero-subnote">
-                Now on iOS! Android version coming soon • <a href="#early-access" onclick="openEarlyAccessModal(event)">Request Android beta &rarr;</a>
+                Now on Apple App Store (iOS) • Android in Closed Testing &bull; <a href="#early-access" onclick="openEarlyAccessModal(event)">Join Android Closed Beta &rarr;</a>
             </p>
         </section>
 
@@ -981,32 +1076,32 @@
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">⏱️</div>
                     <h3 class="feature-title">Tactile Rotary Dial</h3>
-                    <p class="feature-text">Smooth, fluid, physics-driven analog rotary chronometer. Dial in focus intervals instantly with satisfying micro-haptics.</p>
+                    <p class="feature-text">Fluid, physics-driven analog rotary chronometer with micro-haptics and an authentic singing bowl completion chime.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🌧️</div>
-                    <h3 class="feature-title">6-Channel Offline Soundscapes</h3>
-                    <p class="feature-text">Mix rain, brown noise, cozy fireplace, forest wind, cafe chatter, and ocean waves. 100% bundled locally on your device.</p>
+                    <h3 class="feature-title">3 Free + 3 Pro Soundscapes</h3>
+                    <p class="feature-text">Start offline with 3 free ambient tracks (Midnight Rain, Deep Brown Noise, Cozy Fireplace) or unlock 3 Pro soundscapes (Nordic Forest Wind, Tokyo Coffee Shop, Thunder &amp; Waves).</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🖤</div>
                     <h3 class="feature-title">OLED Pure Black Aesthetic</h3>
-                    <p class="feature-text">Genuine #000000 high-contrast interface engineered to eliminate eye fatigue and save battery life during marathon sessions.</p>
+                    <p class="feature-text">Genuine #000000 high-contrast interface engineered to minimize eye fatigue and conserve battery life during deep work sessions.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">⚡</div>
-                    <h3 class="feature-title">Zero-Friction Flow</h3>
-                    <p class="feature-text">Zero accounts, no email logins, no intrusive popups. Open the app and settle directly into deep work without cloud signups.</p>
+                    <h3 class="feature-title">Core Offline Flow</h3>
+                    <p class="feature-text">No account signups required. Core timers, offline soundscapes, and chimes work anywhere without login walls, while optional ads, purchases, and diagnostics use the network.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">📊</div>
-                    <h3 class="feature-title">Private Focus Analytics</h3>
-                    <p class="feature-text">Track streaks, total focus minutes, and daily productivity heatmaps. All analytics are stored strictly on-device.</p>
+                    <h3 class="feature-title">Free Stats &amp; Streaks</h3>
+                    <p class="feature-text">Track streaks, total focus minutes, and daily productivity insights completely free—saved locally on your device.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">💎</div>
-                    <h3 class="feature-title">Anti-Subscription Promise</h3>
-                    <p class="feature-text">No monthly or yearly recurring traps. Honest, transparent, one-time lifetime access with on-device focus history and no account tracking.</p>
+                    <h3 class="feature-title">Flexible Pro Access</h3>
+                    <p class="feature-text">Zero recurring subscriptions. Unlock Zen Pro forever with an optional one-time purchase, or watch an optional rewarded ad for a 24-hour Pro pass.</p>
                 </div>
             </div>
         </section>
@@ -1033,12 +1128,15 @@
 
                 <div class="widget-card">
                     <div class="widget-image-container">
-                        <img src="assets/widget_android_preview.png" alt="Zen Focus Android Home Screen Widgets" loading="lazy">
+                        <picture>
+                            <source srcset="assets/widget_android_preview.webp" type="image/webp">
+                            <img src="assets/widget_android_preview.png" alt="Zen Focus Android Home Screen Combined Progress Widget" width="720" height="1600" loading="lazy">
+                        </picture>
                     </div>
                     <div class="widget-card-content">
-                        <span class="platform-tag android">Android</span>
+                        <span class="platform-tag android">Android (Home Screen)</span>
                         <h3>Glanceable Android Widgets</h3>
-                        <p>Battery-friendly Home Screen widgets featuring high-contrast typography, current timer mode, target completion time, and 1-tap launcher pin shortcuts directly from the in-app guide.</p>
+                        <p>OLED-friendly Android Home Screen widgets featuring high-contrast typography, active timer status, daily focus minutes, streak count, and direct shortcuts to your timer and stats.</p>
                     </div>
                 </div>
             </div>
@@ -1072,23 +1170,82 @@
         <!-- Screenshots Showcase -->
         <section class="screenshots-section" id="screenshots">
             <h2 class="section-title">Visual Showcase</h2>
-            <p class="section-desc">Swipe through high-resolution captures of Zen Focus in action.</p>
+            <p class="section-desc">Explore platform-authentic captures of Zen Focus across Android (Ember Glow showcase) and iOS (App Store).</p>
 
-            <div class="screenshots-scroll">
-                <div class="screenshot-item">
-                    <img src="screenshots/01_hero_dial.png" alt="Tactile Rotary Dial" loading="lazy">
+            <div class="platform-tabs" role="tablist" aria-label="Screenshot platform selector">
+                <button type="button" class="platform-tab is-active" id="tab-android" role="tab" aria-selected="true" aria-controls="panel-android" onclick="switchShowcasePlatform('android')">Android (Closed Testing)</button>
+                <button type="button" class="platform-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" onclick="switchShowcasePlatform('ios')">iOS (App Store)</button>
+            </div>
+
+            <div class="showcase-panel is-active" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+                <div class="feature-banner-wrap">
+                    <picture>
+                        <source srcset="assets/feature_graphic_1024x500.webp" type="image/webp">
+                        <img src="assets/feature_graphic_1024x500.png" alt="Zen Focus Android Feature Graphic — Rotary Pomodoro, 3 Free + 3 Pro Sounds, Home Widgets" width="1024" height="500" loading="lazy">
+                    </picture>
                 </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/02_ambient_mixer.png" alt="6-Channel Soundscapes" loading="lazy">
+
+                <div class="screenshots-scroll">
+                    <div class="screenshot-item">
+                        <picture>
+                            <source srcset="screenshots/android/01_rotary_focus_timer.webp" type="image/webp">
+                            <img src="screenshots/android/01_rotary_focus_timer.png" alt="Zen Focus Android Rotary Focus Timer" width="720" height="1600" loading="lazy">
+                        </picture>
+                        <div class="screenshot-caption">Android &bull; Tactile Rotary Timer</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <picture>
+                            <source srcset="screenshots/android/02_ambient_mixer.webp" type="image/webp">
+                            <img src="screenshots/android/02_ambient_mixer.png" alt="Zen Focus Android 3 Free + 3 Pro Ambient Sound Mixer" width="720" height="1600" loading="lazy">
+                        </picture>
+                        <div class="screenshot-caption">Android &bull; 3 Free + 3 Pro Mixer</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <picture>
+                            <source srcset="screenshots/android/03_android_widgets.webp" type="image/webp">
+                            <img src="screenshots/android/03_android_widgets.png" alt="Zen Focus Android Home Screen Widgets" width="720" height="1600" loading="lazy">
+                        </picture>
+                        <div class="screenshot-caption">Android &bull; Home Screen Widgets</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <picture>
+                            <source srcset="screenshots/android/04_free_stats_streaks.webp" type="image/webp">
+                            <img src="screenshots/android/04_free_stats_streaks.png" alt="Zen Focus Android Free Focus Stats and Streaks" width="720" height="1600" loading="lazy">
+                        </picture>
+                        <div class="screenshot-caption">Android &bull; Free Stats &amp; Streaks</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <picture>
+                            <source srcset="screenshots/android/05_flexible_pro_access.webp" type="image/webp">
+                            <img src="screenshots/android/05_flexible_pro_access.png" alt="Zen Focus Android Flexible Zen Pro Lifetime and 24h Rewarded Pass" width="720" height="1600" loading="lazy">
+                        </picture>
+                        <div class="screenshot-caption">Android &bull; Flexible Pro Access</div>
+                    </div>
                 </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/03_stats_streak.png" alt="Focus Analytics & Streaks" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/04_lifetime_paywall.png" alt="Lifetime Unlock" loading="lazy">
-                </div>
-                <div class="screenshot-item">
-                    <img src="screenshots/05_home_widgets.png" alt="Home Screen Widgets" loading="lazy">
+            </div>
+
+            <div class="showcase-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
+                <div class="screenshots-scroll">
+                    <div class="screenshot-item">
+                        <img src="screenshots/01_hero_dial.png" alt="Zen Focus iOS Tactile Rotary Dial" width="1179" height="2556" loading="lazy">
+                        <div class="screenshot-caption">iOS &bull; Tactile Rotary Dial</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/02_ambient_mixer.png" alt="Zen Focus iOS Ambient Soundscapes" width="1179" height="2556" loading="lazy">
+                        <div class="screenshot-caption">iOS &bull; Ambient Soundscapes</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/03_stats_streak.png" alt="Zen Focus iOS Focus Analytics and Streaks" width="1179" height="2556" loading="lazy">
+                        <div class="screenshot-caption">iOS &bull; Analytics &amp; Streaks</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/04_lifetime_paywall.png" alt="Zen Focus iOS Lifetime Pro Unlock" width="1179" height="2556" loading="lazy">
+                        <div class="screenshot-caption">iOS &bull; Lifetime Unlock</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/05_home_widgets.png" alt="Zen Focus iOS Home and Lock Screen Widgets" width="1179" height="2556" loading="lazy">
+                        <div class="screenshot-caption">iOS &bull; Home &amp; Lock Widgets</div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1117,7 +1274,7 @@
                     </div>
                     <div class="faq-item">
                         <div class="faq-question">❓ Does Zen Focus require an internet connection?</div>
-                        <div class="faq-answer">No. All soundscapes, timer engines, and focus analytics function perfectly offline. An internet connection is only needed if you voluntarily choose to watch an optional rewarded ad to unlock temporary Pro access, or when restoring in-app purchases.</div>
+                        <div class="faq-answer">Core timer controls, ambient soundscapes, singing bowl chimes, and local focus stats work offline. An internet connection is needed only if you watch an optional rewarded ad for temporary 24-hour Pro access, restore or verify in-app purchases, or transmit anonymous Firebase diagnostics/analytics.</div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question">❓ Are there any monthly subscription fees?</div>
@@ -1135,7 +1292,8 @@
         <section class="legal-section" id="privacy">
             <div class="info-card">
                 <h3>🔒 Privacy Policy <span class="badge-inline">GDPR • COPPA • CalOPPA</span></h3>
-                <p><strong>Last Updated: October 2026</strong></p>
+                <p><strong>Last Updated: December 2026</strong></p>
+                <p class="inline-note"><a href="privacy.html">Open Standalone Privacy Policy Page &rarr;</a></p>
                 <p>Your privacy is paramount. <strong>Zen Focus</strong> is built strictly around local-first privacy principles. We believe your personal tools should never monitor, track, or commercialize your identity.</p>
 
                 <h4>1. Information Collection & Use</h4>
@@ -1163,7 +1321,8 @@
 
             <div class="info-card" id="terms">
                 <h3>📄 Terms of Service <span class="badge-inline">EULA</span></h3>
-                <p><strong>Last Updated: October 2026</strong></p>
+                <p><strong>Last Updated: December 2026</strong></p>
+                <p class="inline-note"><a href="terms.html">Open Standalone Terms of Service Page &rarr;</a></p>
                 <p>By downloading, previewing, or using <strong>Zen Focus</strong>, you agree to these Terms of Service in conjunction with standard Apple Media Services and Google Play Terms.</p>
 
                 <h4>1. License Grant</h4>
@@ -1188,16 +1347,16 @@
     <footer>
         <div class="container">
             <ul class="footer-links">
-                <li><a href="#download">Early Access</a></li>
+                <li><a href="#download">Download &amp; Beta</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#screenshots">Screenshots</a></li>
-                <li><a href="#support">Support</a></li>
-                <li><a href="#privacy">Privacy Policy</a></li>
-                <li><a href="#terms">Terms</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
                 <li><a href="app-ads.txt" target="_blank">app-ads.txt</a></li>
             </ul>
             <p>&copy; 2026 Zen Focus. All rights reserved.</p>
-            <p style="margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">Available on Apple App Store • Coming Soon to Google Play • Privacy-First Architecture</p>
+            <p style="margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">Live on Apple App Store &bull; Android in Closed Testing &bull; Local-First Privacy Architecture</p>
         </div>
     </footer>
 
@@ -1207,28 +1366,31 @@
             <button class="modal-close" onclick="closeEarlyAccessModal()" aria-label="Close modal">&times;</button>
             <div class="modal-header">
                 <div class="modal-badge">
-                    <span>🚀 Pre-Launch Early Access</span>
+                    <span>🧪 Google Play Closed Testing</span>
                 </div>
-                <h3 id="modalTitle" class="modal-title">Get Early Access to Zen Focus</h3>
-                <p class="modal-subtitle">Zen Focus is currently in active development for Apple iOS and Android. Request a closed beta invitation or get notified the exact hour we launch on the App Store and Google Play.</p>
+                <h3 id="modalTitle" class="modal-title">Join Zen Focus Android Closed Beta</h3>
+                <p class="modal-subtitle">Zen Focus is live on Apple iOS and currently running in Google Play Closed Testing for Android (v1.0.2). Closed testing access is restricted to invited tester-group members.</p>
             </div>
 
             <div class="modal-steps">
                 <div class="step-card">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <h4>Request Closed Beta Invitation</h4>
-                        <p>Join our private Apple TestFlight or Google Play closed testing track to try Zen Focus before the general public.</p>
-                        <a href="mailto:rajasaad707@gmail.com?subject=Early%20Access%20Request%20-%20Zen Focus&body=Hi%20Saad,%0D%0A%0D%0AI%20would%20like%20to%20request%20early%20beta%20access%20to%20Zen Focus.%0D%0A%0D%0APlatform:%20(iOS%20/%20Android)%0D%0AEmail:%20" class="btn-step" target="_blank">✉️ Request Beta Invite</a>
+                        <h4>Join Closed Tester Group</h4>
+                        <p>Send us your Google Play account email so we can add you to <code>zen-focus-testers@googlegroups.com</code> and enable access.</p>
+                        <a href="mailto:rajasaad707@gmail.com?subject=Android%20Closed%20Beta%20Request%20-%20Zen%20Focus&body=Hi%20Saad,%0D%0A%0D%0APlease%20add%20my%20Google%20Play%20account%20email%20to%20zen-focus-testers%40googlegroups.com%20for%20Zen%20Focus%20Android%20Closed%20Testing.%0D%0A%0D%0AGoogle%20Play%20Email:%20" class="btn-step" target="_blank" rel="noopener">✉️ Request Closed Beta Invite</a>
                     </div>
                 </div>
 
                 <div class="step-card">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <h4>Direct Developer Inquiries</h4>
-                        <p>Have custom questions or partnership inquiries? Feel free to copy our direct developer email.</p>
-                        <button type="button" class="btn-step btn-step-sec" onclick="copySupportEmail('rajasaad707@gmail.com')">📋 Copy Support Email</button>
+                        <h4>Install via Google Play Testing Links</h4>
+                        <p>Once your Google account is in the tester group, opt in and download directly from Google Play:</p>
+                        <div class="modal-action-row">
+                            <a href="https://play.google.com/apps/testing/com.saadapps.zenfocus" class="btn-step" target="_blank" rel="noopener">🧪 Web Testing Opt-In</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.saadapps.zenfocus" class="btn-step btn-step-sec" target="_blank" rel="noopener">📲 Open Play Store Listing</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1270,6 +1432,22 @@
                 closeEarlyAccessModal();
             }
         });
+
+        function switchShowcasePlatform(platform) {
+            const androidTab = document.getElementById('tab-android');
+            const iosTab = document.getElementById('tab-ios');
+            const androidPanel = document.getElementById('panel-android');
+            const iosPanel = document.getElementById('panel-ios');
+            if (!androidTab || !iosTab || !androidPanel || !iosPanel) return;
+
+            const showAndroid = platform !== 'ios';
+            androidTab.classList.toggle('is-active', showAndroid);
+            iosTab.classList.toggle('is-active', !showAndroid);
+            androidTab.setAttribute('aria-selected', showAndroid ? 'true' : 'false');
+            iosTab.setAttribute('aria-selected', showAndroid ? 'false' : 'true');
+            androidPanel.classList.toggle('is-active', showAndroid);
+            iosPanel.classList.toggle('is-active', !showAndroid);
+        }
 
         function copySupportEmail(email) {
             navigator.clipboard.writeText(email).then(() => {
