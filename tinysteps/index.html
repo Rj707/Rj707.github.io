@@ -5,63 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TinySteps: Toddler ABC Tracing — Hafiz Saad Digital</title>
 <meta name="description" content="TinySteps helps toddlers trace A-Z letters and numbers 1-9, learn phonics, count stars and collect stickers. Ages 5 and under.">
-<link rel="icon" type="image/png" href="app-icon.png">
-<style>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>:root{--accent:#1565c0;--dark:#0d47a1;--bg:#fff8ec;--border:#f0e2c8;--soft:#fffde7}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff8ec;color:#263238;line-height:1.65;padding:32px 16px}
-.container{max-width:820px;margin:0 auto;background:#fff;border:1px solid #f0e2c8;border-radius:20px;padding:36px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-@media(max-width:640px){body{padding:16px 10px}.container{padding:22px 18px}h1{font-size:1.6rem}}
-.hero{text-align:center;margin-bottom:24px}
-.hero img{width:112px;height:112px;border-radius:26px}
-h1{font-size:2rem;margin:12px 0 6px;color:#1565c0}
-h2{font-size:1.2rem;margin:26px 0 8px;color:#1565c0}
-p,li{font-size:1rem}
-ul{margin:8px 0 8px 22px}
-.tagline{color:#546e7a;font-size:1.05rem}
-.updated{color:#78909c;font-size:.92rem;margin-bottom:8px}
-a{color:#1565c0}
-.nav{text-align:center;margin:20px 0 4px}
-.nav a{display:inline-block;margin:4px 6px;padding:8px 16px;border:1px solid #bbdefb;border-radius:999px;text-decoration:none;background:#e3f2fd;font-weight:600}
-footer{margin-top:32px;padding-top:18px;border-top:1px solid #eceff1;color:#78909c;font-size:.92rem;text-align:center}
-.card{background:#fffde7;border:1px solid #fff59d;border-radius:14px;padding:16px 18px;margin:14px 0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#263238;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:36px 18px 48px}
+.hero{text-align:center;padding:28px 18px 8px}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:.92rem;padding:7px 18px;border-radius:999px;margin-bottom:22px}
+.hero img.icon{width:148px;height:148px;border-radius:34px;box-shadow:0 14px 34px rgba(0,0,0,.18);display:block;margin:0 auto 20px}
+h1{font-size:2.35rem;line-height:1.2;color:var(--dark);margin-bottom:12px}
+.tagline{font-size:1.14rem;color:#455a64;max-width:720px;margin:0 auto 10px}
+.platform{color:#607d8b;font-size:1rem}
+section{margin-top:44px}
+h2{font-size:1.65rem;color:var(--dark);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#607d8b;max-width:700px;margin:0 auto 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.card .emoji{font-size:2rem;display:block;margin-bottom:10px}
+.card h3{font-size:1.12rem;color:var(--dark);margin-bottom:6px}
+.card p{color:#455a64;font-size:.98rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.shots figure{background:#fff;border:1px solid var(--border);border-radius:18px;padding:12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.shots img{width:100%;border-radius:12px;display:block}
+.shots figcaption{font-weight:600;color:var(--dark);margin-top:10px;font-size:.95rem}
+.panel{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.panel ul{margin:6px 0 6px 22px}
+.panel li{margin:6px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.links a{display:block;background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;text-decoration:none;color:#263238;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.links a:hover{border-color:var(--accent)}
+.links .emoji{font-size:1.8rem;display:block;margin-bottom:8px}
+.links h3{color:var(--dark);margin-bottom:6px}
+.links p{color:#455a64;font-size:.96rem}
+.free{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center}
+.free h2{margin-bottom:8px}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--border);text-align:center;color:#78909c;font-size:.94rem}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}
+@media(max-width:640px){h1{font-size:1.8rem}.hero img.icon{width:118px;height:118px}.wrap{padding:22px 12px 40px}}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="hero"><img src="app-icon.png" alt="TinySteps app icon">
+<div class="wrap">
+<header class="hero">
+<span class="badge">✨ Coming soon to iOS &amp; Android</span>
+<img class="icon" src="assets/icon.png" alt="TinySteps app icon">
 <h1>TinySteps: Toddler ABC Tracing</h1>
-<p class="tagline">Trace letters and numbers, hear phonics, count stars and collect stickers. Made for ages 5 and under.</p></div>
-<p>TinySteps is an early-learning tracing app for toddlers and preschool children, ages 5 and under. A friendly guide and calm English voice cues help little hands learn each stroke, step by step.</p>
-<h2>What children can do</h2>
-<ul>
-<li><strong>Trace letters A-Z</strong> — capital and small letters, with start dots, direction arrows and gentle voice cues.</li>
-<li><strong>Trace numbers 1-9</strong> — learn each number shape step by step.</li>
-<li><strong>Counting Stars</strong> — tap and count, levels 1 to 10.</li>
-<li><strong>Phonics Kingdom</strong> — 26 letter cards with words, pictures and letter sounds.</li>
-<li><strong>Celebrate and collect</strong> — balloon pop celebrations and a sticker book with 35 stickers.</li>
-</ul>
-<div class="card">
-<h2>Free to start</h2>
-<p>Letters A-C, numbers 1-3 and counting levels 1-3 are free. One lifetime in-app purchase unlocks all 26 letters, numbers 1-9, all counting levels and the full sticker book. The price is shown in the app by the App Store / Google Play before you buy. Restore Purchases is available in the Parents Zone.</p>
+<p class="tagline">Trace A-Z letters and numbers 1-9, hear phonics sounds, count stars and collect stickers — guided stroke by stroke with a calm English voice.</p>
+<p class="platform">Coming to iOS &amp; Android devices. Made for ages 5 and under. No account registration required.</p>
+</header>
+
+<section>
+<h2>Built for Little Hands &amp; First Letters</h2>
+<p class="sub">Everything a toddler needs to start writing — gentle guidance, happy celebrations and a sticker book to be proud of.</p>
+<div class="grid">
+<div class="card"><span class="emoji">✏️</span><h3>Trace Letters A-Z</h3><p>Capital and small letters with start dots, direction arrows and gentle voice cues for every stroke.</p></div>
+<div class="card"><span class="emoji">🔢</span><h3>Trace Numbers 1-9</h3><p>Learn each number shape step by step, with the number name spoken out loud.</p></div>
+<div class="card"><span class="emoji">⭐</span><h3>Counting Stars</h3><p>Tap and count along through levels 1 to 10, building early number sense with play.</p></div>
+<div class="card"><span class="emoji">🔤</span><h3>Phonics Kingdom</h3><p>26 letter cards with words and pictures. Tap a card to hear the letter sound.</p></div>
+<div class="card"><span class="emoji">🎈</span><h3>Balloon Pop Celebrations</h3><p>Finish a letter or number and pop balloons in a happy celebration.</p></div>
+<div class="card"><span class="emoji">🏆</span><h3>My Sticker Book</h3><p>Collect 35 stickers — 26 letters and 9 numbers — and watch progress grow.</p></div>
 </div>
-<h2>For parents</h2>
-<ul>
-<li>Parents Zone sits behind a parental gate. Settings, links and purchases stay with grown-ups.</li>
-<li>No account and no login.</li>
-<li>Progress is saved on the device only.</li>
+</section>
+
+<section>
+<h2>Inside the App</h2>
+<p class="sub">Real screens from TinySteps.</p>
+<div class="shots">
+<figure><img src="assets/shot1.jpg" alt="Trace letters step by step"><figcaption>Trace letters step by step</figcaption></figure>
+<figure><img src="assets/shot2.jpg" alt="Balloon pop celebration"><figcaption>Balloon pop celebration</figcaption></figure>
+<figure><img src="assets/shot3.jpg" alt="Collect stickers"><figcaption>Collect stickers</figcaption></figure>
+<figure><img src="assets/shot4.jpg" alt="Small letters made simple"><figcaption>Small letters made simple</figcaption></figure>
+</div>
+</section>
+<section><div class="free">
+<h2>Free to Start</h2>
+<p>Letters A-C, numbers 1-3 and counting levels 1-3 are free. One lifetime in-app purchase unlocks all 26 letters, numbers 1-9, all counting levels and the full sticker book. The price is shown in the app by the App Store / Google Play before you buy. Restore Purchases is available in the Parents Zone.</p>
+</div></section>
+<section>
+<h2>For Parents</h2>
+<p class="sub">Made by a parent, for parents — calm, honest and safe by design.</p>
+<div class="panel"><ul>
+<li>Parents Zone sits behind a parental gate — settings, links and purchases stay with grown-ups.</li>
+<li>No account and no login. Progress and stickers are saved on the device only.</li>
 <li>The current version does not show ads.</li>
 <li>Voice guidance is in English.</li>
-</ul>
-<nav class="nav">
-<a href="privacy.html">Privacy Policy</a>
-<a href="support.html">Support</a>
-<a href="terms.html">Terms of Use</a>
-</nav>
+</ul></div>
+</section>
+
+<section>
+<h2>Privacy, Support &amp; Terms</h2>
+<p class="sub">Everything in the open. Read the full pages before you download.</p>
+<div class="links">
+<a href="privacy.html"><span class="emoji">🔒</span><h3>Privacy Policy</h3><p>What data the app collects (as little as possible) and how children's privacy is protected.</p></a>
+<a href="support.html"><span class="emoji">💬</span><h3>Support</h3><p>Answers to common questions, and how to reach us if you need help.</p></a>
+<a href="terms.html"><span class="emoji">📄</span><h3>Terms of Use</h3><p>The simple terms for using the app, purchases and refunds through the stores.</p></a>
+</div>
+</section>
 
 <footer>
-<p>TinySteps: Toddler ABC Tracing &middot; Hafiz Saad Digital</p>
+<p><strong>TinySteps: Toddler ABC Tracing</strong> &middot; Published by Hafiz Saad Digital</p>
 <p><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms of Use</a></p>
 <p>Contact: <a href="mailto:rajasaad707@gmail.com">rajasaad707@gmail.com</a></p>
+<p>&copy; 2026 Hafiz Saad Digital. All rights reserved.</p>
 </footer>
 </div>
 </body>
